@@ -1,0 +1,15 @@
+services:
+  express-app:
+    image: tamusatyam/express-app:latest
+    container_name: express-app
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 60 express-app
+    restart: unless-stopped
